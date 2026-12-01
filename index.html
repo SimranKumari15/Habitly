@@ -25,15 +25,15 @@
             </section>
             <section class="stats">
                 <div class="stat-card">
-                    <span class="stat-value" id="doneToday">3/5</span>
+                    <span class="stat-value" id="doneToday">0/0</span>
                     <span class="stat-label">Done today</span>
                 </div>
                 <div class="stat-card">
-                    <span class="stat-value">12 days</span>
+                    <span class="stat-value" id="bestStreak">0 days</span>
                     <span class="stat-label">Best streak</span>
                 </div>
                 <div class="stat-card">
-                    <span class="stat-value">78%</span>
+                    <span class="stat-value" id="weekRate">0%</span>
                     <span class="stat-label">This week</span>
                 </div>
             </section>
@@ -53,7 +53,16 @@
                 </div>
                 <p id="formMessage"></p>
             </section>
+            <section class="chart-card">
+                 <h2>This week</h2>
+                 <div class="chart" id="chart"></div>
+            </section>
             <section class="habits">
+                <div class="filters" id="filters">
+                   <button type="button" class="filter-btn active" data-filter="all">All</button>
+                   <button type="button" class="filter-btn" data-filter="done">Done today</button>
+                   <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+                </div>
                 <ul class="habit-list" id="habitList">
                 </ul>
             </section>

@@ -22,6 +22,7 @@ function loadHabits() {
   return defaultHabits;
 }
 
+
 function saveHabits() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
@@ -31,20 +32,44 @@ function saveHabits() {
 }
 
 let habits = loadHabits();
+let currentFilter = "all";
 
 function getToday() {
   return new Date().toLocaleDateString("en-CA");
 }
 
+function getDateString(daysAgo) {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  return d.toLocaleDateString("en-CA");
+}
+
+function calculateStreak(completedDates) {
+  let streak = 0;
+  let daysAgo = 0;
+
+  if (!completedDates.includes(getDateString(0))) {
+    daysAgo = 1;
+  }
+
+  while (completedDates.includes(getDateString(daysAgo))) {
+    streak++;
+    daysAgo++;
+  }
+
+  return streak;
+}
+
 function createHabitCard(habit) {
   const doneToday = habit.completedDates.includes(getToday());
+  const streak = calculateStreak(habit.completedDates);
   return `
     <li class="habit-card">
       <div class="habit-top">
         <span class="habit-emoji">${habit.emoji}</span>
         <div class="habit-info">
           <h2 class="habit-name">${habit.name}</h2>
-          <p class="habit-streak">🔥 0 day streak</p>
+          <p class="habit-streak">🔥 ${streak} day streak</p>
         </div>
         <button type="button" class="delete-btn" data-id="${habit.id}" aria-label="Delete habit">🗑️</button>
       </div>
@@ -54,23 +79,114 @@ function createHabitCard(habit) {
 }
 
 const habitList = document.getElementById("habitList");
+const chart = document.getElementById("chart");
 
 function updateSummary() {
   const today = getToday();
+  const last7 = getLast7Days();
+
   const doneCount = habits.filter(function (habit) {
     return habit.completedDates.includes(today);
   }).length;
 
+  let bestStreak = 0;
+  habits.forEach(function (habit) {
+    const streak = calculateStreak(habit.completedDates);
+    if (streak > bestStreak) {
+      bestStreak = streak;
+    }
+  });
+
+  let weekRate = 0;
+  if (habits.length > 0) {
+    let totalDone = 0;
+    last7.forEach(function (date) {
+      habits.forEach(function (habit) {
+        if (habit.completedDates.includes(date)) {
+          totalDone++;
+        }
+      });
+    });
+    weekRate = Math.round((totalDone / (habits.length * 7)) * 100);
+  }
+
   document.getElementById("doneToday").textContent = doneCount + "/" + habits.length;
+  document.getElementById("bestStreak").textContent = bestStreak + (bestStreak === 1 ? " day" : " days");
+  document.getElementById("weekRate").textContent = weekRate + "%";
+}
+
+function getVisibleHabits() {
+  const today = getToday();
+
+  if (currentFilter === "done") {
+    return habits.filter(function (habit) {
+      return habit.completedDates.includes(today);
+    });
+  }
+
+  if (currentFilter === "pending") {
+    return habits.filter(function (habit) {
+      return !habit.completedDates.includes(today);
+    });
+  }
+
+  return habits;
+}
+
+function getLast7Days() {
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    days.push(getDateString(i));
+  }
+  return days;
+}
+
+function getDayPercent(dateString) {
+  if (habits.length === 0) return 0;
+
+  const doneCount = habits.filter(function (habit) {
+    return habit.completedDates.includes(dateString);
+  }).length;
+
+  return Math.round((doneCount / habits.length) * 100);
+}
+
+function getDayName(dateString) {
+  return new Date(dateString + "T00:00:00").toLocaleDateString("en-US", { weekday: "short" });
+}
+
+function renderChart() {
+  const today = getToday();
+
+  chart.innerHTML = getLast7Days().map(function (date) {
+    const percent = getDayPercent(date);
+    const isToday = date === today;
+
+    return `
+      <div class="bar-col ${isToday ? "today" : ""}">
+        <span class="bar-percent">${percent}%</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="height: ${percent}%"></div>
+        </div>
+        <span class="bar-day">${getDayName(date)}</span>
+      </div>
+    `;
+  }).join("");
 }
 
 function renderHabits() {
+  const visible = getVisibleHabits();
+
   if (habits.length === 0) {
     habitList.innerHTML = `<li class="empty-state">No habits yet. Add your first one above 🌱</li>`;
+  } else if (visible.length === 0) {
+    habitList.innerHTML = `<li class="empty-state">No habits match this filter.</li>`;
   } else {
-    habitList.innerHTML = habits.map(createHabitCard).join("");
+    habitList.innerHTML = visible.map(createHabitCard).join("");
   }
+
   updateSummary();
+  renderChart();
   saveHabits();
 }
 
@@ -192,3 +308,18 @@ async function loadQuote() {
 }
 
 loadQuote();
+
+const filters = document.getElementById("filters");
+
+filters.addEventListener("click", function (event) {
+  const btn = event.target.closest(".filter-btn");
+  if (!btn) return;
+
+  currentFilter = btn.dataset.filter;
+
+  document.querySelectorAll(".filter-btn").forEach(function (b) {
+    b.classList.toggle("active", b === btn);
+  });
+
+  renderHabits();
+});
