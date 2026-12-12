@@ -33,6 +33,9 @@ function saveHabits() {
 
 let habits = loadHabits();
 let currentFilter = "all";
+let firstRender = true;
+let newHabitId = null;
+let lastToggledId = null;
 
 function getToday() {
   return new Date().toLocaleDateString("en-CA");
@@ -63,13 +66,16 @@ function calculateStreak(completedDates) {
 function createHabitCard(habit) {
   const doneToday = habit.completedDates.includes(getToday());
   const streak = calculateStreak(habit.completedDates);
+  const fadeIn = firstRender || habit.id === newHabitId;
+  const justToggled = habit.id === lastToggledId;
+  const justDone = doneToday && justToggled;
   return `
-    <li class="habit-card">
+    <li class="habit-card" ${fadeIn ? 'fade-in' : ""}">
       <div class="habit-top">
         <span class="habit-emoji">${habit.emoji}</span>
         <div class="habit-info">
           <h2 class="habit-name">${habit.name}</h2>
-          <p class="habit-streak">🔥 ${streak} day streak</p>
+          <p class="habit-streak ${justToggled ? "bump" : ""}">🔥 ${streak} day streak</p>
         </div>
         <button type="button" class="delete-btn" data-id="${habit.id}" aria-label="Delete habit">🗑️</button>
       </div>
@@ -188,6 +194,9 @@ function renderHabits() {
   updateSummary();
   renderChart();
   saveHabits();
+  firstRender = false;
+  newHabitId = null;
+  lastToggledId = null;
 }
 
 renderHabits();
@@ -224,6 +233,7 @@ habitList.addEventListener("click", function (event) {
     habit.completedDates.push(today);
   }
 
+  lastToggledId = id;
   renderHabits();
 });
 
@@ -270,6 +280,7 @@ addForm.addEventListener("submit", function (event) {
     emoji: selectedEmoji,
     completedDates: []
   });
+  newHabitId = habits[habits.length - 1].id;
 
   habitInput.value = "";
   formMessage.textContent = "";
@@ -322,4 +333,48 @@ filters.addEventListener("click", function (event) {
   });
 
   renderHabits();
+});
+
+const THEME_KEY = "habitly-theme";
+const themeToggle = document.getElementById("themeToggle");
+
+function getSavedTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch (error) {
+    return null;
+  }
+}
+
+function saveTheme(theme) {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch (error) {
+    console.error("Could not save theme", error);
+  }
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+  themeToggle.setAttribute(
+    "aria-label",
+    theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+  );
+}
+
+function getStartingTheme() {
+  const saved = getSavedTheme();
+  if (saved === "dark" || saved === "light") {
+    return saved;
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+applyTheme(getStartingTheme());
+
+themeToggle.addEventListener("click", function () {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  saveTheme(next);
 });

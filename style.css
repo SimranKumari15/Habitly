@@ -3,14 +3,44 @@
     --teal: #14b8a6;
     --background: #f8fafc;
     --space: 8px;
+    --card: #ffffff;
+    --text: #0b1f3a;
+    --muted: #64748b;         
+    --border: #e2e8f0;
+    --teal-soft: #e6f7f5;
+    --track: #f1f5f9;
+    --bar: #99e6dd;
+}
 
+[data-theme="dark"] {
+  --background: #071428;
+  --card: #14213a;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #1D3659;
+  --teal-soft: #12384a;
+  --track: #1e2d4a;
+  --bar: #1f6f6b;
 }
 
 body {
     background-color: var(--background);
     font-family: Inter, sans-serif;
     margin: 0;
-    color: var(--navy)
+    color: var(--text)
+}
+
+body,
+.stat-card,
+.habit-card,
+.add-habit,
+.chart-card,
+.empty-state,
+.filter-btn,
+.theme-toggle,
+.emoji-option,
+#habitInput {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .container {
@@ -34,12 +64,12 @@ body {
 }
 
 .logo {
-    color: var(--navy);
+    color: var(--text);
     margin: 0;
 }
 
 .theme-toggle {
-    background-color: white;
+    background-color: var(--card);
     border: none;
     border-radius: 50%;
     width: 48px;
@@ -72,8 +102,8 @@ body {
 }
 
 .add-habit {
-  background-color: white;
-  border: 1px solid #e2e8f0;
+  background-color:  var(--card);
+  border: 1px solid var(--border);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   padding: calc(var(--space) * 3);
@@ -92,9 +122,11 @@ body {
 
 #habitInput {
   flex: 1;
+  background-color: transparent;
+  color: var(--text);
   min-width: 0;
   padding: calc(var(--space) * 1.5);
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border);
   border-radius: 8px;
   font-family: inherit;
   font-size: 16px;
@@ -125,24 +157,24 @@ body {
   width: 44px;
   height: 44px;
   font-size: 22px;
-  background-color: #f8fafc;
+  background-color: transparent;
   border: 2px solid transparent;
   border-radius: 10px;
   cursor: pointer;
 }
 
 .emoji-option:hover {
-  background-color: #e6f7f5;
+    background-color: var(--teal-soft);
 }
 
 .emoji-option.selected {
   border-color: var(--teal);
-  background-color: #e6f7f5;
+    background-color: var(--teal-soft);
 }
 
 #formMessage {
   margin: calc(var(--space) * 1.5) 0 0;
-  color: #b45309;
+  color: #92400e;
   font-size: 14px;
 }
 
@@ -154,7 +186,7 @@ body {
 }
 
 .stat-card {
-    background-color: white;
+    background-color: var(--card);
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     padding: calc(var(--space) * 2);
@@ -173,13 +205,13 @@ body {
 .stat-label {
     display: block;
     font-size: 14px;
-    color: #64748b;
+    color: var(--muted);
     font-weight: 400;
 }
 
 .chart-card {
-  background-color: white;
-  border: 1px solid #e2e8f0;
+  background-color: var(--card);
+  border: 1px solid var(--border);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   padding: calc(var(--space) * 3);
@@ -208,7 +240,7 @@ body {
 .bar-track {
   display: flex;
   align-items: flex-end;
-  background-color: #f1f5f9;
+  background-color: var(--track);
   overflow: hidden;
   width: 100%;
   max-width: 48px;
@@ -218,7 +250,7 @@ body {
 
 .bar-fill {
   width: 100%;
-  background-color: #99e6dd;
+  background-color: var(--bar);
   min-height: 4px;
   border-radius: 12px 12px 0 0;
   transition: height 0.3s ease;
@@ -231,7 +263,7 @@ body {
 .bar-percent,
 .bar-day {
   font-size: 12px;
-  color: #64748b;
+  color: var(--muted);
 }
 
 .bar-col.today .bar-fill {
@@ -239,7 +271,7 @@ body {
 }
 
 .bar-col.today .bar-day {
-  color: var(--navy);
+  color: var(--text);
   font-weight: 700;
 }
 
@@ -257,11 +289,11 @@ body {
 }
 
 .habit-card {
-    background-color: white;
+    background-color: var(--card);
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     padding: calc(var(--space) * 3);
-    border: 1px solid #f6f8fb;
+    border: 1px solid var(--border);
 }
 
 .habit-card:hover {
@@ -301,6 +333,7 @@ body {
 .habit-streak {
     margin: 4px 0 0;
     font-size: 14px;
+    color: var(--muted);
 }
 
 .delete-btn {
@@ -333,7 +366,7 @@ body {
 }
 
 .complete-btn.done {
-  background-color: white;
+  background-color: var(--card);
   color: var(--teal);
   border: 2px solid var(--teal);
 }
@@ -343,8 +376,8 @@ body {
   text-align: center;
   padding: calc(var(--space) * 4);
   color: #64748b;
-  background-color: white;
-  border: 1px dashed #cbd5e1;
+  background-color: var(--card);
+  border: 1px dashed var(--border);
   border-radius: 12px;
 }
 
@@ -356,10 +389,10 @@ body {
 
 .filter-btn {
   padding: var(--space) calc(var(--space) * 2);
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background-color: white;
-  color: var(--navy);
+  background-color: var(--card);
+  color: var(--text);
   font-family: inherit;
   cursor: pointer;
 }
@@ -423,4 +456,63 @@ footer a:hover {
     .habit-list {
         grid-template-columns: 1fr;
     }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease both;
+}
+
+.complete-btn.pop {
+  animation: pop 0.3s ease;
+}
+
+.habit-streak.bump {
+  transform-origin: left center;
+  animation: bump 0.3s ease;
+}
+
+.bar-fill {
+  animation: grow 0.6s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop {
+  50% { transform: scale(1.08); }
+}
+
+@keyframes bump {
+  50% { transform: scale(1.15); }
+}
+
+@keyframes grow {
+  from { height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.theme-toggle,
+.delete-btn,
+.filter-btn,
+.emoji-option,
+.add-btn,
+.complete-btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
 }
