@@ -4,7 +4,7 @@ A habit tracker built with plain HTML, CSS and JavaScript.
 
 ![Habitly screenshot](screenshot.png)
 
-**Live demo:** https://simrankumari15.github.io/habitly/
+**Live demo:** https://simrankumari15.github.io/Habitly/
 
 ## Features
 - Add, complete and delete habits
