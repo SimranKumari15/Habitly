@@ -4,7 +4,7 @@ A habit tracker built with plain HTML, CSS and JavaScript.
 
 ![Habitly screenshot](screenshot.png)
 
-**Live demo:** https://simrankumari.github.io/habitly/
+**Live demo:** https://simrankumari15.github.io/habitly/
 
 ## Features
 - Add, complete and delete habits
@@ -20,6 +20,6 @@ A habit tracker built with plain HTML, CSS and JavaScript.
 HTML, CSS (variables, Grid, Flexbox), JavaScript, localStorage, Fetch API, GitHub Pages
 
 ## What I learned
-I learned new JavaScript properties and improved my understanding of CSS media queries. i also gained practical experience in building responsive and interactive web pages. 
+I learned about new JavaScript properties and improved my understanding of CSS media queries.  I also gained practical experience in building responsive and interactive web pages. 
 
 Built during the CodGen Frontend Internship.
